@@ -18,12 +18,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
+        uses: actions/checkout@v6
+
       - name: Run unit tests
         run: make test
 
       - name: Validate mission data
         run: make check-data
-        uses: actions/checkout@v6
       # Задача семинара: добавьте два шага проверки перед сборкой страницы.
       - name: Build Mission Control page
         run: make site report
